@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>東京快閃之旅 2026</title>
+    <style>
+        :root {
+            --day1-color: #3498db;
+            --day2-color: #e67e22;
+            --day3-color: #9b59b6;
+            --day4-color: #95a5a6;
+            --bg-color: #f4f7f6;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-container {
+            display: flex; gap: 8px; position: sticky; top: 0;
+            background: var(--bg-color); padding: 10px 0; z-index: 1000;
+        }
+        /* 將頁籤從 button 改為 div，視覺不變但手機相容性提升 100% */
+        .tab-btn {
+            flex: 1; padding: 12px 5px; border: none; border-radius: 10px;
+            background: #d1d5db; color: #1e40af; font-weight: bold; font-size: 14px;
+            cursor: pointer; text-align: center; user-select: none;
+        }
+        .tab-btn.active { background: #3b82f6; color: white; }
+        header {
+            text-align: center; padding: 20px 0; color: white;
+            border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .day-content { display: none; max-width: 600px; margin: 0 auto; }
+        /* 嚴格控制顯示，不透過 JS 寫入 inline style */
+        .day-content.active { display: block !important; }
+        
+        .section {
+            background: #ffffff; border-radius: 12px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #ccc;
+        }
+        h2 { margin: 0 0 10px 0; font-size: 1.2em; display: flex; align-items: center; }
+        .time-badge { background: #eee; padding: 2px 8px; border-radius: 5px; font-size: 0.85em; margin-right: 10px; font-weight: bold; color: #333; }
+        .note-box { background: #fff9db; padding: 12px; border-radius: 8px; font-size: 0.95em; margin: 10px 0; border: 1px dashed #f1c40f; line-height: 1.5; color: #2c3e50; }
+        
+        .btn-nav {
+            display: flex; align-items: center; width: fit-content;
+            padding: 12px 20px; border-radius: 12px;
+            color: white; text-decoration: none; font-weight: bold;
+            margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-nav span { margin-right: 8px; font-size: 1.2em; }
+        .btn-orange { background: #ff9f43; } 
+        .btn-yellow { background: #f1c40f; color: #333; } 
+        .btn-blue { background: #4285F4; }
+        .btn-green { background: #2ecc71; }
+        .btn-pink { background: #fb7299; }
+        .btn-grey { background: #7f8c8d; }
+        .btn-black { background: #000000; }
+        .btn-red { background: #c0392b; }
+        
+        .night-option { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 10px; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<div class="tab-container">
+    <div class="tab-btn active" onclick="openDay('day1')" id="btn-day1">Day 1</div>
+    <div class="tab-btn" onclick="openDay('day2')" id="btn-day2">Day 2</div>
+    <div class="tab-btn" onclick="openDay('day3')" id="btn-day3">Day 3</div>
+    <div class="tab-btn" onclick="openDay('day4')" id="btn-day4">Day 4</div>
+</div>
+
+<div id="day1" class="day-content active">
+    <header style="background: var(--day1-color);">
+        <h1>🇯🇵 東京快閃 Day 1</h1>
+        <div class="date">2026年2月26日 (週四)</div>
+    </header>
+
+    <div class="section" style="border-left-color: var(--day1-color);">
+        <h2><span class="time-badge">上午</span>抵達與寄物</h2>
+        <div class="note-box">
+            • 搭乘樂桃 MM620 抵達成田機場。<br>
+            • <strong>交通路徑：</strong>搭乘 <strong>Skyliner</strong> 至「日暮里站」，轉 <strong>JR 山手線</strong> 至「巢鴨站」。
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-blue">📍 導航至 巢鴨 APA</a>
+    </div>
+
+    <div class="section" style="border-left-color: #e74c3c;">
+        <h2><span class="time-badge">中午</span>築地市場</h2>
+        <div class="note-box"><strong>🦀 必吃美食：</strong>帝王蟹、現烤海鮮、玉子燒。店家約 14:00 陸續收攤。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=築地場外市場" target="_blank" class="btn-nav btn-blue">🍣 導航至 築地市場</a>
+    </div>
+
+    <div class="section" style="border-left-color: #f1c40f;">
+        <h2><span class="time-badge">下午</span>銀座購物中心點 (彈性)</h2>
+        <div class="note-box">
+            • <strong>Marronnier Gate 銀座 2 館：</strong><br>
+            - 1-4F：UNIQLO TOKYO 全球旗艦店。<br>
+            - 6F：大創 / Standard Products / THREEPPY。<br>
+            • <strong>3COINS+plus：</strong>位於西銀座百貨 B1F。<br>
+            • <strong>無印良品 銀座旗艦店：</strong>步行 5 分鐘。
+        </div>
+        <div class="note-box">☕ <strong>下午茶：</strong>HARBS 銀座店 (水果千層) 或 MUJI Coffee (6F)。</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Marronnier+Gate+Ginza+2" target="_blank" class="btn-nav btn-blue">🏢 銀座 2 館</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=無印良品+銀座" target="_blank" class="btn-nav btn-grey">🌿 無印良品</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=3COINS+plus+西銀座" target="_blank" class="btn-nav btn-green">🪙 3COINS (西銀座)</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=HARBS+銀座" target="_blank" class="btn-nav btn-pink">🍰 HARBS 下午茶</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">17:30</span>回飯店 Check-in 休息</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：放下戰利品並稍作休息。預計 <strong>19:15</strong> 準時出門前往池袋。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+
+    <div class="section" style="border-left-color: #27ae60;">
+        <h2><span class="time-badge">19:30</span>池袋晚餐與 CITEN</h2>
+        <div class="night-option">
+            <strong>🥩 京都勝牛 (池袋店)</strong><br>炸牛排名店，附小烤盤可自行加熱。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=京都勝牛+池袋店" target="_blank" class="btn-nav btn-blue">🥩 導航至 勝牛</a>
+        </div>
+        <div class="night-option">
+            <strong>🛍️ CITEN 池袋店</strong><br>位於 Lumine 池袋 (B1F)，必逛熱門澎澎包。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=CITEN+池袋" target="_blank" class="btn-nav btn-green">🛍️ 導航至 CITEN</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #34495e;">
+        <h2><span class="time-badge">21:00+</span>池袋血拼雙強</h2>
+        <div class="night-option">
+            <strong>1. Bic Camera 池袋本店 (至 22:00)</strong><br>朝聖 Harman Kardon 水母喇叭必去！<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+池袋本店" target="_blank" class="btn-nav btn-orange">🎵 導航至 Bic Camera</a>
+        </div>
+        <div class="night-option">
+            <strong>2. 唐吉訶德 池袋東口店 (24H)</strong><br>24小時補貨中心，免稅一次補齊。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=唐吉訶德+池袋東口店" target="_blank" class="btn-nav btn-yellow">🐧 導航至 唐吉訶德</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">23:00</span>行程結束回飯店</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：第一天行程結束，回飯店休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day2" class="day-content">
+    <header style="background: var(--day2-color);">
+        <h1>🇯🇵 東京快閃 Day 2</h1>
+        <div class="date">2026年2月27日 (週五)</div>
+    </header>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">08:30</span> 起床 / 09:00 出門</h2>
+        <div class="note-box">🚇 <strong>交通路徑：</strong>巢鴨 (JR山手線) → 上野 (轉銀座線) → 淺草站。</div>
+    </div>
+
+    <div class="section" style="border-left-color: var(--day2-color);">
+        <h2><span class="time-badge">09:30</span>淺草散策與母嬰購物</h2>
+        <div class="night-option">
+            <strong>🏮 淺草雷門散策</strong><br>拍照點：雷門燈籠、觀光中心 8F。祈求本堂右手邊御守。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=淺草雷門" target="_blank" class="btn-nav btn-blue">🏮 導航至 雷門</a>
+        </div>
+        <div class="night-option">
+            <strong>👶 西松屋 (ROX 3G 店)</strong><br>位於淺草 ROX 3G 商場內，適合購買寶寶衣服用品。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=西松屋+淺草ROX" target="_blank" class="btn-nav btn-pink">👶 導航至 西松屋</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #c0392b;">
+        <h2><span class="time-badge">11:30</span>午餐：淺草今半</h2>
+        <div class="note-box">🍱 <strong>商業午餐：</strong>極高 CP 值壽喜燒。建議 <strong>11:15</strong> 抵達排隊等開門。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=淺草今半+國際通本店" target="_blank" class="btn-nav btn-red">🥘 導航至 淺草今半</a>
+    </div>
+
+    <div class="section" style="border-left-color: #3498db;">
+        <h2><span class="time-badge">下午</span>錦絲町拍塔購物</h2>
+        <div class="night-option">
+            <strong>📸 錦絲公園</strong><br>拍晴空塔全景最順光、零死角地點。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=錦絲公園" target="_blank" class="btn-nav btn-blue" style="background:#00b894;">📸 導航至 錦絲公園</a>
+        </div>
+        <div class="night-option">
+            <strong>🛍️ ARCAKIT 百貨</strong><br>5F 阿卡將、7F 大創、11F 免費展望台。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+錦絲町" target="_blank" class="btn-nav btn-blue" style="background:#636e72;">🛍️ 導航至 ARCAKIT</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #f39c12;">
+        <h2><span class="time-badge">17:00</span>阿美橫丁商圈血拼</h2>
+        <div class="note-box">
+            <strong>🔥 必逛推薦：</strong><br>
+            • <strong>二木的菓子：</strong>伴手禮零食大採買。<br>
+            • <strong>OS Drug：</strong>藥妝最平價選擇 (僅收現金)。
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=阿美橫丁" target="_blank" class="btn-nav btn-yellow">🛍️ 導航至 阿美橫丁</a>
+    </div>
+
+    <div class="section" style="border-left-color: #e67e22;">
+        <h2><span class="time-badge">19:00</span>晚餐：燒肉一心たん助</h2>
+        <div class="note-box">🥩 <strong>上野御徒町アメ横店</strong> (預約 19:00)。招牌厚切牛舌吃到飽！</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=燒肉一心たん助+上野御徒町" target="_blank" class="btn-nav btn-orange">🥩 導航至 一心たん助</a>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">夜間</span>行程結束回飯店</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：帶著今日戰利品回飯店休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day3" class="day-content">
+    <header style="background: var(--day3-color);">
+        <h1>🇯🇵 東京快閃 Day 3</h1>
+        <div class="date">2026年2月28日 (週六)</div>
+    </header>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">08:30</span> 起床 / 09:00 出門</h2>
+        <div class="note-box">🚇 <strong>交通路徑：</strong>巢鴨 (JR山手線) → 原宿站。</div>
+    </div>
+
+    <div class="section" style="border-left-color: #27ae60;">
+        <h2><span class="time-badge">09:30</span>明治神宮參拜</h2>
+        <div class="note-box">⛩️ <strong>森林散策</strong>：趁週末上午人潮較少，先漫步至本殿祈求平安。</div>
+        <a href="https://maps.app.goo.gl/u5K5h5J7G8K2" target="_blank" class="btn-nav btn-grey" style="background:#2d3436;">⛩️ 導航至 明治神宮</a>
+    </div>
+
+    <div class="section" style="border-left-color: #000;">
+        <h2><span class="time-badge">上午</span>原宿潮流與孝親行程</h2>
+        <div class="night-option">
+            <strong>✨ 美妝與長輩愛牌 (媽媽的愛)</strong><br>
+            • <strong>＠cosme TOKYO：<span style="color:#fb7299; font-weight:bold;">【女生美妝行程】</span></strong><br>
+            • <strong>SKECHERS Harajuku：<span style="color:#3498db; font-weight:bold;">【媽媽的愛❤️】</span></strong><br>
+            • <strong>ASICS FLAGSHIP：<span style="color:#3498db; font-weight:bold;">【媽媽的愛❤️】</span></strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/cosmeHarajuku" target="_blank" class="btn-nav btn-pink">💄 @cosme (美妝)</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho5" target="_blank" class="btn-nav btn-blue">👟 SKECHERS</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho6" target="_blank" class="btn-nav btn-blue">👟 ASICS 旗艦</a>
+            </div>
+        </div>
+
+        <div class="night-option">
+            <strong>🦍 原宿潮流品牌掃貨</strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/SupremeHarajuku" target="_blank" class="btn-nav btn-black">🦍 Supreme</a>
+                <a href="https://maps.app.goo.gl/StussyHarajuku" target="_blank" class="btn-nav btn-black">🌊 Stussy</a>
+                <a href="https://maps.app.goo.gl/NBHDHarajuku" target="_blank" class="btn-nav btn-black">💀 NBHD</a>
+                <a href="https://maps.app.goo.gl/HMHarajuku" target="_blank" class="btn-nav btn-orange">🐵 HM 原宿</a>
+            </div>
+        </div>
+
+        <div class="night-option">
+            <strong>👟 鞋款與進階工藝</strong><br>
+            • <strong>Onitsuka Tiger NIPPON MADE：</strong> 日本製手工鞋旗艦店。<br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho7" target="_blank" class="btn-nav btn-orange">🐯 鬼塚虎 (日本製)</a>
+                <a href="https://maps.app.goo.gl/NBHarajuku" target="_blank" class="btn-nav btn-blue">👟 NB 原宿</a>
+                <a href="https://maps.app.goo.gl/TNFStandard" target="_blank" class="btn-nav btn-blue">⛰️ TNF Standard</a>
+                <a href="https://maps.app.goo.gl/ArcteryxHarajuku" target="_blank" class="btn-nav btn-orange">🦎 始祖鳥</a>
+            </div>
+        </div>
+
+        <div class="night-option" style="border: 2px solid #ff9f43; background: #fff5eb;">
+            <strong>📱 重要任務：NANGA SHOP</strong><br>
+            📍 <strong>提醒：務必打視訊給李盈華視訊！</strong><br>
+            <a href="https://maps.app.goo.gl/NangaHarajuku" target="_blank" class="btn-nav btn-black">📱 導航至 NANGA</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #3498db;">
+        <h2><span class="time-badge">下午</span>澀谷逛街區域 (Shibuya)</h2>
+        <div class="note-box">🚶 <strong>交通建議</strong>：原宿散步前往澀谷約 15-20 分鐘。</div>
+        <div class="night-option">
+            <strong>🏢 Shibuya PARCO 旗艦</strong><br>
+            • HUMAN MADE / PORTER EXCHANGE<br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/HMPARCO" target="_blank" class="btn-nav btn-orange">🐵 HM PARCO</a>
+                <a href="https://maps.app.goo.gl/PorterExchange" target="_blank" class="btn-nav btn-orange">💼 PORTER EX</a>
+            </div>
+        </div>
+        <div class="night-option">
+            <strong>🐒 澀谷精選名店</strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/BAPEShibuya" target="_blank" class="btn-nav btn-black">🐒 BAPE 澀谷</a>
+                <a href="https://maps.app.goo.gl/OnitsukaShibuya" target="_blank" class="btn-nav btn-orange">🐯 鬼塚虎 1 店</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">19:00</span>行程結束回飯店休息</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：今日戰利品豐富，回飯店卸貨休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day4" class="day-content">
+    <header style="background:var(--day4-color)">
+        <h1>🇯🇵 東京快閃 Day 4</h1>
+        <div class="date">2026年3月1日 (週日)</div>
+    </header>
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">最後</span>回國準備</h2>
+        <div class="note-box">🏠 準備回程，MM627 班機 20:10 起飛。</div>
+    </div>
+</div>
+
+<script>
+    function openDay(dayId) {
+        // 1. 抓取所有內容區塊並移除 active
+        var contents = document.getElementsByClassName("day-content");
+        for (var i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+        
+        // 2. 抓取所有頁籤按鈕並移除 active
+        var tabs = document.getElementsByClassName("tab-btn");
+        for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.remove("active");
+        }
+        
+        // 3. 給對應的區塊與按鈕加上 active
+        document.getElementById(dayId).classList.add("active");
+        document.getElementById("btn-" + dayId).classList.add("active");
+        
+        // 4. 防止報錯的安全滾動
+        try { window.scrollTo(0, 0); } catch(e) {}
+    }
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>東京快閃之旅 2026</title>
+    <style>
+        :root {
+            --day1-color: #3498db;
+            --day2-color: #e67e22;
+            --day3-color: #9b59b6;
+            --day4-color: #95a5a6;
+            --bg-color: #f4f7f6;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0; padding: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tab-container {
+            display: flex; gap: 8px; position: sticky; top: 0;
+            background: var(--bg-color); padding: 10px 0; z-index: 1000;
+        }
+        /* 將頁籤從 button 改為 div，視覺不變但手機相容性提升 100% */
+        .tab-btn {
+            flex: 1; padding: 12px 5px; border: none; border-radius: 10px;
+            background: #d1d5db; color: #1e40af; font-weight: bold; font-size: 14px;
+            cursor: pointer; text-align: center; user-select: none;
+        }
+        .tab-btn.active { background: #3b82f6; color: white; }
+        header {
+            text-align: center; padding: 20px 0; color: white;
+            border-radius: 15px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .day-content { display: none; max-width: 600px; margin: 0 auto; }
+        /* 嚴格控制顯示，不透過 JS 寫入 inline style */
+        .day-content.active { display: block !important; }
+        
+        .section {
+            background: #ffffff; border-radius: 12px; padding: 15px;
+            margin-bottom: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid #ccc;
+        }
+        h2 { margin: 0 0 10px 0; font-size: 1.2em; display: flex; align-items: center; }
+        .time-badge { background: #eee; padding: 2px 8px; border-radius: 5px; font-size: 0.85em; margin-right: 10px; font-weight: bold; color: #333; }
+        .note-box { background: #fff9db; padding: 12px; border-radius: 8px; font-size: 0.95em; margin: 10px 0; border: 1px dashed #f1c40f; line-height: 1.5; color: #2c3e50; }
+        
+        .btn-nav {
+            display: flex; align-items: center; width: fit-content;
+            padding: 12px 20px; border-radius: 12px;
+            color: white; text-decoration: none; font-weight: bold;
+            margin-top: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-nav span { margin-right: 8px; font-size: 1.2em; }
+        .btn-orange { background: #ff9f43; } 
+        .btn-yellow { background: #f1c40f; color: #333; } 
+        .btn-blue { background: #4285F4; }
+        .btn-green { background: #2ecc71; }
+        .btn-pink { background: #fb7299; }
+        .btn-grey { background: #7f8c8d; }
+        .btn-black { background: #000000; }
+        .btn-red { background: #c0392b; }
+        
+        .night-option { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-top: 10px; border: 1px solid #eee; }
+    </style>
+</head>
+<body>
+
+<div class="tab-container">
+    <div class="tab-btn active" onclick="openDay('day1')" id="btn-day1">Day 1</div>
+    <div class="tab-btn" onclick="openDay('day2')" id="btn-day2">Day 2</div>
+    <div class="tab-btn" onclick="openDay('day3')" id="btn-day3">Day 3</div>
+    <div class="tab-btn" onclick="openDay('day4')" id="btn-day4">Day 4</div>
+</div>
+
+<div id="day1" class="day-content active">
+    <header style="background: var(--day1-color);">
+        <h1>🇯🇵 東京快閃 Day 1</h1>
+        <div class="date">2026年2月26日 (週四)</div>
+    </header>
+
+    <div class="section" style="border-left-color: var(--day1-color);">
+        <h2><span class="time-badge">上午</span>抵達與寄物</h2>
+        <div class="note-box">
+            • 搭乘樂桃 MM620 抵達成田機場。<br>
+            • <strong>交通路徑：</strong>搭乘 <strong>Skyliner</strong> 至「日暮里站」，轉 <strong>JR 山手線</strong> 至「巢鴨站」。
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-blue">📍 導航至 巢鴨 APA</a>
+    </div>
+
+    <div class="section" style="border-left-color: #e74c3c;">
+        <h2><span class="time-badge">中午</span>築地市場</h2>
+        <div class="note-box"><strong>🦀 必吃美食：</strong>帝王蟹、現烤海鮮、玉子燒。店家約 14:00 陸續收攤。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=築地場外市場" target="_blank" class="btn-nav btn-blue">🍣 導航至 築地市場</a>
+    </div>
+
+    <div class="section" style="border-left-color: #f1c40f;">
+        <h2><span class="time-badge">下午</span>銀座購物中心點 (彈性)</h2>
+        <div class="note-box">
+            • <strong>Marronnier Gate 銀座 2 館：</strong><br>
+            - 1-4F：UNIQLO TOKYO 全球旗艦店。<br>
+            - 6F：大創 / Standard Products / THREEPPY。<br>
+            • <strong>3COINS+plus：</strong>位於西銀座百貨 B1F。<br>
+            • <strong>無印良品 銀座旗艦店：</strong>步行 5 分鐘。
+        </div>
+        <div class="note-box">☕ <strong>下午茶：</strong>HARBS 銀座店 (水果千層) 或 MUJI Coffee (6F)。</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+            <a href="https://www.google.com/maps/search/?api=1&query=Marronnier+Gate+Ginza+2" target="_blank" class="btn-nav btn-blue">🏢 銀座 2 館</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=無印良品+銀座" target="_blank" class="btn-nav btn-grey">🌿 無印良品</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=3COINS+plus+西銀座" target="_blank" class="btn-nav btn-green">🪙 3COINS (西銀座)</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=HARBS+銀座" target="_blank" class="btn-nav btn-pink">🍰 HARBS 下午茶</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">17:30</span>回飯店 Check-in 休息</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：放下戰利品並稍作休息。預計 <strong>19:15</strong> 準時出門前往池袋。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+
+    <div class="section" style="border-left-color: #27ae60;">
+        <h2><span class="time-badge">19:30</span>池袋晚餐與 CITEN</h2>
+        <div class="night-option">
+            <strong>🥩 京都勝牛 (池袋店)</strong><br>炸牛排名店，附小烤盤可自行加熱。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=京都勝牛+池袋店" target="_blank" class="btn-nav btn-blue">🥩 導航至 勝牛</a>
+        </div>
+        <div class="night-option">
+            <strong>🛍️ CITEN 池袋店</strong><br>位於 Lumine 池袋 (B1F)，必逛熱門澎澎包。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=CITEN+池袋" target="_blank" class="btn-nav btn-green">🛍️ 導航至 CITEN</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #34495e;">
+        <h2><span class="time-badge">21:00+</span>池袋血拼雙強</h2>
+        <div class="night-option">
+            <strong>1. Bic Camera 池袋本店 (至 22:00)</strong><br>朝聖 Harman Kardon 水母喇叭必去！<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=Bic+Camera+池袋本店" target="_blank" class="btn-nav btn-orange">🎵 導航至 Bic Camera</a>
+        </div>
+        <div class="night-option">
+            <strong>2. 唐吉訶德 池袋東口店 (24H)</strong><br>24小時補貨中心，免稅一次補齊。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=唐吉訶德+池袋東口店" target="_blank" class="btn-nav btn-yellow">🐧 導航至 唐吉訶德</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">23:00</span>行程結束回飯店</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：第一天行程結束，回飯店休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day2" class="day-content">
+    <header style="background: var(--day2-color);">
+        <h1>🇯🇵 東京快閃 Day 2</h1>
+        <div class="date">2026年2月27日 (週五)</div>
+    </header>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">08:30</span> 起床 / 09:00 出門</h2>
+        <div class="note-box">🚇 <strong>交通路徑：</strong>巢鴨 (JR山手線) → 上野 (轉銀座線) → 淺草站。</div>
+    </div>
+
+    <div class="section" style="border-left-color: var(--day2-color);">
+        <h2><span class="time-badge">09:30</span>淺草散策與母嬰購物</h2>
+        <div class="night-option">
+            <strong>🏮 淺草雷門散策</strong><br>拍照點：雷門燈籠、觀光中心 8F。祈求本堂右手邊御守。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=淺草雷門" target="_blank" class="btn-nav btn-blue">🏮 導航至 雷門</a>
+        </div>
+        <div class="night-option">
+            <strong>👶 西松屋 (ROX 3G 店)</strong><br>位於淺草 ROX 3G 商場內，適合購買寶寶衣服用品。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=西松屋+淺草ROX" target="_blank" class="btn-nav btn-pink">👶 導航至 西松屋</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #c0392b;">
+        <h2><span class="time-badge">11:30</span>午餐：淺草今半</h2>
+        <div class="note-box">🍱 <strong>商業午餐：</strong>極高 CP 值壽喜燒。建議 <strong>11:15</strong> 抵達排隊等開門。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=淺草今半+國際通本店" target="_blank" class="btn-nav btn-red">🥘 導航至 淺草今半</a>
+    </div>
+
+    <div class="section" style="border-left-color: #3498db;">
+        <h2><span class="time-badge">下午</span>錦絲町拍塔購物</h2>
+        <div class="night-option">
+            <strong>📸 錦絲公園</strong><br>拍晴空塔全景最順光、零死角地點。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=錦絲公園" target="_blank" class="btn-nav btn-blue" style="background:#00b894;">📸 導航至 錦絲公園</a>
+        </div>
+        <div class="night-option">
+            <strong>🛍️ ARCAKIT 百貨</strong><br>5F 阿卡將、7F 大創、11F 免費展望台。<br>
+            <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+錦絲町" target="_blank" class="btn-nav btn-blue" style="background:#636e72;">🛍️ 導航至 ARCAKIT</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #f39c12;">
+        <h2><span class="time-badge">17:00</span>阿美橫丁商圈血拼</h2>
+        <div class="note-box">
+            <strong>🔥 必逛推薦：</strong><br>
+            • <strong>二木的菓子：</strong>伴手禮零食大採買。<br>
+            • <strong>OS Drug：</strong>藥妝最平價選擇 (僅收現金)。
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=阿美橫丁" target="_blank" class="btn-nav btn-yellow">🛍️ 導航至 阿美橫丁</a>
+    </div>
+
+    <div class="section" style="border-left-color: #e67e22;">
+        <h2><span class="time-badge">19:00</span>晚餐：燒肉一心たん助</h2>
+        <div class="note-box">🥩 <strong>上野御徒町アメ横店</strong> (預約 19:00)。招牌厚切牛舌吃到飽！</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=燒肉一心たん助+上野御徒町" target="_blank" class="btn-nav btn-orange">🥩 導航至 一心たん助</a>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">夜間</span>行程結束回飯店</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：帶著今日戰利品回飯店休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day3" class="day-content">
+    <header style="background: var(--day3-color);">
+        <h1>🇯🇵 東京快閃 Day 3</h1>
+        <div class="date">2026年2月28日 (週六)</div>
+    </header>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">08:30</span> 起床 / 09:00 出門</h2>
+        <div class="note-box">🚇 <strong>交通路徑：</strong>巢鴨 (JR山手線) → 原宿站。</div>
+    </div>
+
+    <div class="section" style="border-left-color: #27ae60;">
+        <h2><span class="time-badge">09:30</span>明治神宮參拜</h2>
+        <div class="note-box">⛩️ <strong>森林散策</strong>：趁週末上午人潮較少，先漫步至本殿祈求平安。</div>
+        <a href="https://maps.app.goo.gl/u5K5h5J7G8K2" target="_blank" class="btn-nav btn-grey" style="background:#2d3436;">⛩️ 導航至 明治神宮</a>
+    </div>
+
+    <div class="section" style="border-left-color: #000;">
+        <h2><span class="time-badge">上午</span>原宿潮流與孝親行程</h2>
+        <div class="night-option">
+            <strong>✨ 美妝與長輩愛牌 (媽媽的愛)</strong><br>
+            • <strong>＠cosme TOKYO：<span style="color:#fb7299; font-weight:bold;">【女生美妝行程】</span></strong><br>
+            • <strong>SKECHERS Harajuku：<span style="color:#3498db; font-weight:bold;">【媽媽的愛❤️】</span></strong><br>
+            • <strong>ASICS FLAGSHIP：<span style="color:#3498db; font-weight:bold;">【媽媽的愛❤️】</span></strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/cosmeHarajuku" target="_blank" class="btn-nav btn-pink">💄 @cosme (美妝)</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho5" target="_blank" class="btn-nav btn-blue">👟 SKECHERS</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho6" target="_blank" class="btn-nav btn-blue">👟 ASICS 旗艦</a>
+            </div>
+        </div>
+
+        <div class="night-option">
+            <strong>🦍 原宿潮流品牌掃貨</strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/SupremeHarajuku" target="_blank" class="btn-nav btn-black">🦍 Supreme</a>
+                <a href="https://maps.app.goo.gl/StussyHarajuku" target="_blank" class="btn-nav btn-black">🌊 Stussy</a>
+                <a href="https://maps.app.goo.gl/NBHDHarajuku" target="_blank" class="btn-nav btn-black">💀 NBHD</a>
+                <a href="https://maps.app.goo.gl/HMHarajuku" target="_blank" class="btn-nav btn-orange">🐵 HM 原宿</a>
+            </div>
+        </div>
+
+        <div class="night-option">
+            <strong>👟 鞋款與進階工藝</strong><br>
+            • <strong>Onitsuka Tiger NIPPON MADE：</strong> 日本製手工鞋旗艦店。<br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://www.google.com/maps/search/?api=1&query=ARCAKIT+Kinshicho7" target="_blank" class="btn-nav btn-orange">🐯 鬼塚虎 (日本製)</a>
+                <a href="https://maps.app.goo.gl/NBHarajuku" target="_blank" class="btn-nav btn-blue">👟 NB 原宿</a>
+                <a href="https://maps.app.goo.gl/TNFStandard" target="_blank" class="btn-nav btn-blue">⛰️ TNF Standard</a>
+                <a href="https://maps.app.goo.gl/ArcteryxHarajuku" target="_blank" class="btn-nav btn-orange">🦎 始祖鳥</a>
+            </div>
+        </div>
+
+        <div class="night-option" style="border: 2px solid #ff9f43; background: #fff5eb;">
+            <strong>📱 重要任務：NANGA SHOP</strong><br>
+            📍 <strong>提醒：務必打視訊給李盈華視訊！</strong><br>
+            <a href="https://maps.app.goo.gl/NangaHarajuku" target="_blank" class="btn-nav btn-black">📱 導航至 NANGA</a>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #3498db;">
+        <h2><span class="time-badge">下午</span>澀谷逛街區域 (Shibuya)</h2>
+        <div class="note-box">🚶 <strong>交通建議</strong>：原宿散步前往澀谷約 15-20 分鐘。</div>
+        <div class="night-option">
+            <strong>🏢 Shibuya PARCO 旗艦</strong><br>
+            • HUMAN MADE / PORTER EXCHANGE<br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/HMPARCO" target="_blank" class="btn-nav btn-orange">🐵 HM PARCO</a>
+                <a href="https://maps.app.goo.gl/PorterExchange" target="_blank" class="btn-nav btn-orange">💼 PORTER EX</a>
+            </div>
+        </div>
+        <div class="night-option">
+            <strong>🐒 澀谷精選名店</strong><br>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top:10px;">
+                <a href="https://maps.app.goo.gl/BAPEShibuya" target="_blank" class="btn-nav btn-black">🐒 BAPE 澀谷</a>
+                <a href="https://maps.app.goo.gl/OnitsukaShibuya" target="_blank" class="btn-nav btn-orange">🐯 鬼塚虎 1 店</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">19:00</span>行程結束回飯店休息</h2>
+        <div class="note-box">🏠 <strong>巢鴨 APA</strong>：今日戰利品豐富，回飯店卸貨休息。</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=巢鴨APA飯店" target="_blank" class="btn-nav btn-green">🏠 導航回飯店</a>
+    </div>
+</div>
+
+<div id="day4" class="day-content">
+    <header style="background:var(--day4-color)">
+        <h1>🇯🇵 東京快閃 Day 4</h1>
+        <div class="date">2026年3月1日 (週日)</div>
+    </header>
+    <div class="section" style="border-left-color: #95a5a6;">
+        <h2><span class="time-badge">最後</span>回國準備</h2>
+        <div class="note-box">🏠 準備回程，MM627 班機 20:10 起飛。</div>
+    </div>
+</div>
+
+<script>
+    function openDay(dayId) {
+        // 1. 抓取所有內容區塊並移除 active
+        var contents = document.getElementsByClassName("day-content");
+        for (var i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+        
+        // 2. 抓取所有頁籤按鈕並移除 active
+        var tabs = document.getElementsByClassName("tab-btn");
+        for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.remove("active");
+        }
+        
+        // 3. 給對應的區塊與按鈕加上 active
+        document.getElementById(dayId).classList.add("active");
+        document.getElementById("btn-" + dayId).classList.add("active");
+        
+        // 4. 防止報錯的安全滾動
+        try { window.scrollTo(0, 0); } catch(e) {}
+    }
+</script>
+</body>
+</html>
